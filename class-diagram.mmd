@@ -1,0 +1,90 @@
+classDiagram
+    %% Core Models
+    class User {
+        +UUID id
+        +String full_name
+        +String email
+        -String password_hash
+        +Enum role
+        +register(req, res)
+        +login(req, res)
+        +getProfile(req, res)
+        +updateProfile(req, res)
+    }
+
+    class Report {
+        +UUID id
+        +String description
+        +Float latitude
+        +Float longitude
+        +String[] images
+        +Enum status
+        +UUID userId
+        +UUID assignedTo
+        +UUID categoryId
+        +createReport(req, res)
+        +getAllReports(req, res)
+        +getMyReports(req, res)
+        +getReportById(req, res)
+        +updateReportStatus(req, res)
+    }
+
+    class Category {
+        +UUID id
+        +String name
+        +String icon
+        +createCategory(req, res)
+        +deleteCategory(req, res)
+        +getAllCategories(req, res)
+    }
+
+    class Comment {
+        +UUID id
+        +String content
+        +Date createdAt
+        +UUID userId
+        +UUID reportId
+        +addComment(req, res)
+        +getReportComments(req, res)
+    }
+
+    class Notification {
+        +UUID id
+        +String message
+        +Boolean isRead
+        +Date createdAt
+        +UUID userId
+        +markAsRead(req, res)
+        +getUserNotifications(req, res)
+    }
+
+    class AdminDashboard {
+        +getStatistics(req, res)
+        +manageUsers(req, res)
+    }
+
+    %% Relationships
+
+    %% User Relationships
+    %% Composition: User owns their Reports directly
+    User "1" *-- "*" Report : creates (Citizen)
+    
+    %% Aggregation: Agent is assigned to Reports (looser coupling)
+    User "1" o-- "*" Report : manages (Agent)
+    
+    %% Composition: User has Notifications
+    User "1" *-- "*" Notification : receives
+
+    %% Report Relationships
+    %% Aggregation: Report is classified by Category (Category exists independently)
+    Category "1" o-- "*" Report : classifies
+
+    %% Composition: Report owns its Comments
+    Report "1" *-- "*" Comment : contains
+
+    %% Association: Comment is written by a User (Agent or Admin)
+    User "1" --> "*" Comment : writes
+
+    %% Admin Context
+    AdminDashboard ..> User : manages
+    AdminDashboard ..> Report : monitors
