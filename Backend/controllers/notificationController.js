@@ -1,4 +1,4 @@
-import { Notification } from "../models/Nortification.js";
+import { Notification } from "../models/Notification.js";
 
 
 export const notificationController = {
