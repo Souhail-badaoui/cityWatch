@@ -1,4 +1,4 @@
-import {Photo} from "../models/Photo.js";
+import {Photo} from "../models/Image.js";
 
 export const imageController = {
   addImage: async (req, res) => {
