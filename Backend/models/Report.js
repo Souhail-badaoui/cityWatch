@@ -7,16 +7,30 @@
       autoIncrement: true,
       primaryKey: true,
     },
-    title: {
-      type: DataTypes.STRING,
+    userId: {
+      type: DataTypes.INTEGER,
       allowNull: false,
     },
+
     description: {
       type: DataTypes.TEXT,
+    },
+    category:{
+      type: DataTypes.STRING,
+    },
+    adresse: {
+      type: DataTypes.STRING,
     },
     location: {
       type: DataTypes.STRING,
     },
+    latitude: {
+      type: DataTypes.DECIMAL(10, 7),
+    },
+    longitude: {
+      type: DataTypes.DECIMAL(10, 7),
+    },
+
     status: {
       type: DataTypes.ENUM("pending", "in_progress", "resolved", "rejected"),
       defaultValue: "pending",

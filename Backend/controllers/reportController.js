@@ -10,14 +10,15 @@ export const reportController = {
       if (!req.file) {
         return res.status(400).json({ message: 'Image is required' });
     } 
+  
     const report = await Report.create({
       description: req.body.description,
-      categoryId: req.body.categoryId,
+      category: req.body.categoryId,
       address: req.body.address,
       latitude: req.body.latitude,
       longitude: req.body.longitude,
       userId: req.user.id,
-      status: "PENDING",
+      status: "pending",
       });
       const image = await Image.create({
         path: req.file.path,
@@ -25,6 +26,7 @@ export const reportController = {
       }); 
       res.status(201).json({ message: 'Report created successfully', report, image });
     } catch (error) {
+      console.log(error)
       res.status(500).json({ error: error.message });
     }
   },
