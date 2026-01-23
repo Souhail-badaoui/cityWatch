@@ -1,8 +1,8 @@
-import { Report } from "../models/Report.js";
-import { User } from "../models/User.js";
-import { Category } from "../models/Category.js";
-import { Image } from "../models/Image.js";
-import { Comment } from "../models/Comment.js";
+import  Report  from "../models/Report.js";
+import  User  from "../models/User.js";
+import Category  from "../models/Category.js";
+import  Image  from "../models/Image.js";
+import  Comment  from "../models/Comment.js";
 
 export const reportController = {
   createReport: async (req, res) => {
@@ -10,12 +10,14 @@ export const reportController = {
       if (!req.file) {
         return res.status(400).json({ message: 'Image is required' });
     } 
-      const report = await Report.create({
-        title: req.body.title,
-        description: req.body.description,
-        categoryId: req.body.categoryId,
-        userId: req.user.id,
-        status: 'PENDING',
+    const report = await Report.create({
+      description: req.body.description,
+      categoryId: req.body.categoryId,
+      address: req.body.address,
+      latitude: req.body.latitude,
+      longitude: req.body.longitude,
+      userId: req.user.id,
+      status: "PENDING",
       });
       const image = await Image.create({
         path: req.file.path,

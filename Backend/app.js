@@ -4,14 +4,16 @@ import cors from 'cors';
 import { sequelize } from './config/Database.js';
 import './models/index.js';
 import authRoutes from './routes/authRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
 
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
-app.use('/api/auth' , authRoutes)
-
+app.use('/api/auth' , authRoutes);
+app.use("/uploads", express.static("uploads"));
+app.use('/api/reports' , reportRoutes);
 
 
 sequelize.sync({alter: true})
