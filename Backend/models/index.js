@@ -13,8 +13,6 @@ User.hasMany(Report);
 Report.belongsTo(User);
 
 // Category
-Category.hasMany(Report);
-Report.belongsTo(Category);
 
 // Report
 Report.hasMany(Comment);

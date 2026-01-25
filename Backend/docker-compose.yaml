@@ -1,22 +1,21 @@
-version: "3.9"
-
 services:
   postgres:
     image: postgres:15
-    container_name: citywatch_db
+    container_name: citywatch_postgres
     environment:
       POSTGRES_DB: citywatch
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: Marketer-2025
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    restart: always
 
   api:
     build: .
-    container_name: citywatch_api
-    command: npm run dev
+    container_name: citywatch_api_v2
+    command: npm start
     ports:
       - "5000:5000"
     env_file:
@@ -25,6 +24,7 @@ services:
       - postgres
     volumes:
       - .:/app
+    restart: always
 
 volumes:
   pgdata:

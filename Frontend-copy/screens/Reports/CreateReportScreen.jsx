@@ -18,9 +18,8 @@ import * as Location from "expo-location";
 import { useAuthStore } from "../../store/authStore";
 
 
-
 export default function CreateReportScreen() {
-  const router = useRouter();
+   const router = useRouter();
   const [image, setImage] = useState(null);
   const [description, setDescription] = useState("");
   const [categoryId, setCategory] = useState("Potholes");
@@ -29,6 +28,16 @@ export default function CreateReportScreen() {
   const {logout} = useAuthStore()
   const queryClient = useQueryClient();
 
+  const { data: categoriesData, isLoading: categoriesLoading } = useQuery({
+    queryKey: ['categories'],
+    queryFn: fetchCategories,
+  });
+
+  useEffect(() => {
+    if (categoriesData && categoriesData.length > 0 && !categoryId) {
+      setCategory(categoriesData[0].id);
+    }
+  }, [categoriesData, categoryId]);
     const mutation = useMutation({
     mutationFn: createReport,
     onSuccess: () => {
@@ -123,6 +132,10 @@ useEffect(() => {
     alert("Location not ready yet");
     return;
   }
+  if (!categoryId) {
+    alert("Please select a category");
+    return;
+  }
   const formData = new FormData();
 
     formData.append("description", description);
@@ -184,21 +197,9 @@ useEffect(() => {
       <Text style={styles.sectionTitle}>SELECT CATEGORY</Text>
 
       <View style={styles.categories}>
-        <TouchableOpacity style={styles.categoryActive} onPress={()=> setCategory("Potholes")}>
-          <Ionicons name="construct" size={18} color="#fff" />
-          <Text style={styles.categoryActiveText}>Potholes</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.category} onPress={()=> setCategory("Cleanliness")}>
-          <Ionicons name="trash" size={18} color="#111" />
-          <Text style={styles.categoryText}>Cleanliness</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.category} onPress={()=> setCategory("Lighting")}>
-          <Ionicons name="bulb" size={18} color="#111" />
-          <Text style={styles.categoryText}>Lighting</Text>
-        </TouchableOpacity>
-      </View>
+  
+  
+</View>
 
       <Text style={styles.sectionTitle}>DESCRIPTION</Text>
 

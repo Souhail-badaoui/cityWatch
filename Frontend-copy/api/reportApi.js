@@ -35,3 +35,7 @@ export const getReportsByEmail = async (email) => {
   const res = await api.get(`/reports/email/${email}`);
   return res.data;
 };
+export const fetchCategories = async () => {
+    const res = await api.get("/categories");
+  return res.data;
+};

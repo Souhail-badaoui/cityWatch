@@ -25,13 +25,15 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use('/uploads', express.static('uploads'));
+app.use('/uploads/reports', express.static('uploads/reports'));
 app.use('/api/auth' , authRoutes);
 app.use('/api/reports' , reportRoutes);
 app.use('/api/comments' , commentRoutes);
 
 sequelize.sync({alter: true})
-  .then(() => console.log('Database connected...'))
+  .then(() => {
+    console.log('Database connected...');
+  })
   .catch(err => console.log('Error: ' + err));
 
 app.get('/', (req, res) => {

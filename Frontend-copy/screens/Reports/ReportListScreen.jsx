@@ -2,6 +2,8 @@ import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Image,
 import { useQuery } from '@tanstack/react-query';
 import { fetchReports } from '../../api/reportApi';
 import { useRouter } from 'expo-router';
+import { Ionicons } from "@expo/vector-icons";
+
 export default function HomeScreen() {
   const router = useRouter();
     const { data: reports, isLoading, error } = useQuery({
@@ -50,12 +52,14 @@ export default function HomeScreen() {
           console.log("REPORT ITEM 👉", item),
         <TouchableOpacity onPress={() => router.push(`/reports/${item.id}`)}>
       <View style={styles.card}>
-      <Image source={{ uri: item.Images?.[0]?.url }}style={styles.image}/>
-              <Text>{item.description}</Text>
-          <Text>{item.location}</Text>
-          <Text>{item.categoryId}</Text>
-          <Text>{item.date}</Text>
-          <Text>{item.status}</Text>
+      <Image source={{ uri: item.image }}style={styles.image}/>
+        <View style={styles.cardContent}>
+         <Ionicons size={16} color="#6b7280"><Text style={styles.category}>{item.category}</Text></Ionicons>
+          <Text style={styles.description}>{item.description}</Text>
+          <Ionicons name='location' size={16} color="#6b7280"><Text style={styles.address}>Sector 7 ,{item.address}</Text></Ionicons>
+          <Text style={styles.date}>{item.date}</Text>
+          <Text style={styles.status}>{item.status}</Text>
+          </View>
         </View>
         </TouchableOpacity>
         
@@ -63,7 +67,7 @@ export default function HomeScreen() {
       
     />
     
-      <TouchableOpacity style={styles.fab}>
+      <TouchableOpacity style={styles.fab} onPress={()=> router.push("/reportCreate")}>
         <Text style={styles.fabText}>＋</Text>
       </TouchableOpacity>
 
@@ -91,12 +95,12 @@ const styles = StyleSheet.create({
 
   card: { flexDirection: 'row', backgroundColor: '#fff', borderRadius: 16, padding: 10, marginBottom: 14, alignItems: 'center', top: 8, left: -9},
   image: { width: 90, height: 90, borderRadius: 12 },
-  cardContent: { marginLeft: 10, flex: 1 },
+  cardContent: { marginLeft: 10, flex: 1,  },
   category: { fontSize: 12, color: '#6b7280' },
-  title: { fontSize: 16, fontWeight: '700', marginVertical: 2 },
+  description: { fontSize: 16, fontWeight: '700', marginVertical: 2 },
   location: { fontSize: 13, color: '#6b7280' },
-
-  status: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 12, marginTop: 6 },
+  address: {fontSize: 12, color: '#9ca3af' },
+  status: { fontSize:12, backgroundColor: '#dbeafe', alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, textTransform: 'capitalize', top: -4 },
   resolved: { backgroundColor: '#dcfce7' },
   progress: { backgroundColor: '#ffedd5' },
   reported: { backgroundColor: '#dbeafe' },

@@ -12,21 +12,19 @@ export const reportController = {
         return res.status(400).json({ message: 'Image is required' });
     } 
   
+    const imageUrl = `${process.env.BASE_URL}/uploads/reports/${req.file.filename}`;
     const report = await Report.create({
       description: req.body.description,
       category: req.body.categoryId,
       address: req.body.address,
       latitude: req.body.latitude,
       longitude: req.body.longitude,
+      location: req.body.location,
       userId: req.user.id,
-      status: "pending",
+      image: imageUrl,
+      status: req.body.status || 'pending',
       });
-     const imageUrl = `${process.env.BASE_URL}/uploads/reports/${req.file.filename}`;
-      const image = await Image.create({
-       url: imageUrl,
-      reportId: report.id,
-      }); 
-      res.status(201).json({ message: 'Report created successfully', report, image });
+      res.status(201).json({ message: 'Report created successfully', report });
     } catch (error) {
       console.log(error)
       res.status(500).json({ error: error.message });
@@ -36,7 +34,7 @@ export const reportController = {
   getReports: async (req, res) => {
     try {
       const reports = await Report.findAll({
-        include: [User, Category, Comment , {   model: Image, attributes: ["id","url"],}]});
+        include: [User, Comment]});
       res.json(reports);
     } catch (error) {
       res.status(500).json({ error: error.message });
