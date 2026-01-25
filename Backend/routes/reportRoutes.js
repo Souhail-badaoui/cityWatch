@@ -162,7 +162,7 @@ router.get('/:id', authMiddleware, roleMiddleware(['USER','ADMIN']), reportContr
  *       404:
  *         description: Report not found
  */
-router.patch('/:id', authMiddleware, roleMiddleware(['ADMIN']), reportController.updateReport);
+router.patch('/:id', authMiddleware, roleMiddleware(['USER','ADMIN']), reportController.updateReport);
 
 /**
  * @swagger
@@ -186,6 +186,6 @@ router.patch('/:id', authMiddleware, roleMiddleware(['ADMIN']), reportController
  *       404:
  *         description: Report not found
  */
-router.delete('/:id', authMiddleware, roleMiddleware(['ADMIN']), reportController.deleteReport);
+router.delete('/:id', authMiddleware, roleMiddleware(['USER','ADMIN']), reportController.deleteReport);
 
 export default router;

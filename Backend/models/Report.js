@@ -18,7 +18,7 @@
     category:{
       type: DataTypes.STRING,
     },
-    adresse: {
+    address: {
       type: DataTypes.STRING,
     },
     location: {

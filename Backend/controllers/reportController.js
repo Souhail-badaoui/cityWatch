@@ -3,6 +3,7 @@ import  User  from "../models/User.js";
 import Category  from "../models/Category.js";
 import  Image  from "../models/Image.js";
 import  Comment  from "../models/Comment.js";
+import 'dotenv/config';
 
 export const reportController = {
   createReport: async (req, res) => {
@@ -20,9 +21,10 @@ export const reportController = {
       userId: req.user.id,
       status: "pending",
       });
+     const imageUrl = `${process.env.BASE_URL}/uploads/reports/${req.file.filename}`;
       const image = await Image.create({
-        path: req.file.path,
-        reportId: report.id,
+       url: imageUrl,
+      reportId: report.id,
       }); 
       res.status(201).json({ message: 'Report created successfully', report, image });
     } catch (error) {
@@ -34,8 +36,7 @@ export const reportController = {
   getReports: async (req, res) => {
     try {
       const reports = await Report.findAll({
-        include: [User, Category, Image, Comment]
-      });
+        include: [User, Category, Comment , {   model: Image, attributes: ["id","url"],}]});
       res.json(reports);
     } catch (error) {
       res.status(500).json({ error: error.message });
