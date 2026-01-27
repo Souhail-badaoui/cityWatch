@@ -1,6 +1,5 @@
   import { DataTypes } from "sequelize";
   import {sequelize} from "../config/Database.js";
-import Category from "./Category.js";
 
   const Report = sequelize.define("Report", {
     id: {

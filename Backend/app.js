@@ -5,7 +5,6 @@ import { sequelize } from './config/Database.js';
 import './models/index.js';
 import authRoutes from './routes/authRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
-import commentRoutes from './routes/commentRoutes.js';
 import swaggerDefinition from './config/swagger.js';
 import swaggerJSDoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
@@ -28,7 +27,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/uploads/reports', express.static('uploads/reports'));
 app.use('/api/auth' , authRoutes);
 app.use('/api/reports' , reportRoutes);
-app.use('/api/comments' , commentRoutes);
 
 sequelize.sync({alter: true})
   .then(() => {

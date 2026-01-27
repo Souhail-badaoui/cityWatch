@@ -11,7 +11,9 @@ export default function Layout(){
             <Stack.Screen name="login" options={{headerShown:false}}/>
             <Stack.Screen name="register" options={{headerShown:false}}/>
             <Stack.Screen name="reportList" options={{headerShown:false}}/>
+            <Stack.Screen name="report/[id]" options={{headerShown:false}}/>
             <Stack.Screen name="reportCreate" options={{headerShown:false}}/>
+            <Stack.Screen name="profile" options={{headerShown:false}}/>
         </Stack>
         </QueryClientProvider>
     )
