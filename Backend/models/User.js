@@ -1,6 +1,6 @@
 import { DataTypes } from "sequelize";
 import sequelize from "../config/Database.js";
-
+export const ROLES = ["user", "admin", "agent"];
 const User = sequelize.define("User", {
   id: {
     type: DataTypes.INTEGER,
@@ -21,8 +21,9 @@ const User = sequelize.define("User", {
     allowNull: false,
   },
   role: {
-    type: DataTypes.ENUM("user", "admin"),
+    type: DataTypes.ENUM(...ROLES),
     defaultValue: "user",
+    allowNull: false
   },
 });
 
