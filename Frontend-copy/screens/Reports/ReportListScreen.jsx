@@ -2,7 +2,32 @@ import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, Image,
 import { useQuery } from '@tanstack/react-query';
 import { fetchReports } from '../../api/reportApi';
 import { useRouter } from 'expo-router';
+import { Ionicons } from "@expo/vector-icons";
+import { useState } from 'react';
+
 export default function HomeScreen() {
+  const [active, setActive] = useState("Home");
+   const TabItem = ({ label, icon, onPress }) => {
+    const isActive = active === label;
+
+     const handlePress = () => {
+      setActive(label);
+      onPress && onPress();
+    };
+
+    return (
+      <TouchableOpacity style={styles.tab} onPress={handlePress}>
+        <Ionicons
+          name={icon}
+          size={24}
+          color={isActive ? "#2563EB" : "#9CA3AF"}
+        />
+        <Text style={[styles.label, isActive && styles.labelActive]}>
+          {label}
+        </Text>
+      </TouchableOpacity>
+    );
+  };
   const router = useRouter();
     const { data: reports, isLoading, error } = useQuery({
     queryKey: ["reports"],
@@ -48,14 +73,16 @@ export default function HomeScreen() {
       keyExtractor={item => item.id.toString()}
       renderItem={({ item }) => (
           console.log("REPORT ITEM 👉", item),
-        <TouchableOpacity onPress={() => router.push(`/reports/${item.id}`)}>
+        <TouchableOpacity onPress={() => router.push(`/report/${item.id}`)}>
       <View style={styles.card}>
-      <Image source={{ uri: item.Images?.[0]?.url }}style={styles.image}/>
-              <Text>{item.description}</Text>
-          <Text>{item.location}</Text>
-          <Text>{item.categoryId}</Text>
-          <Text>{item.date}</Text>
-          <Text>{item.status}</Text>
+      <Image source={{ uri: item.image }}style={styles.image}/>
+        <View style={styles.cardContent}>
+         <Ionicons size={16} color="#6b7280"><Text style={styles.category}>{item.category}</Text></Ionicons>
+          <Text style={styles.description}>{item.description}</Text>
+          <Ionicons name='location' size={16} color="#6b7280"><Text style={styles.address}>Sector 7 ,{item.address}</Text></Ionicons>
+          <Text style={styles.date}>{item.date}</Text>
+          <Text style={styles.status}>{item.status}</Text>
+          </View>
         </View>
         </TouchableOpacity>
         
@@ -63,9 +90,16 @@ export default function HomeScreen() {
       
     />
     
-      <TouchableOpacity style={styles.fab}>
-        <Text style={styles.fabText}>＋</Text>
+         <View style={styles.tabs}>
+      <TabItem label="Home" icon="home-outline" />
+      <TabItem label="Map" icon="map-outline"/>
+      <TouchableOpacity style={styles.centerBtn} onPress={() => router.push("/reportCreate")}>
+        <Text style={styles.centerPlus}>＋</Text>
       </TouchableOpacity>
+
+      <TabItem label="Activity" icon="time-outline"/>
+      <TabItem label="Profile" icon="person-outline" onPress={() => router.push("/profile")} />
+    </View>
 
     </View>
   );
@@ -91,12 +125,12 @@ const styles = StyleSheet.create({
 
   card: { flexDirection: 'row', backgroundColor: '#fff', borderRadius: 16, padding: 10, marginBottom: 14, alignItems: 'center', top: 8, left: -9},
   image: { width: 90, height: 90, borderRadius: 12 },
-  cardContent: { marginLeft: 10, flex: 1 },
+  cardContent: { marginLeft: 10, flex: 1,  },
   category: { fontSize: 12, color: '#6b7280' },
-  title: { fontSize: 16, fontWeight: '700', marginVertical: 2 },
+  description: { fontSize: 16, fontWeight: '700', marginVertical: 2 },
   location: { fontSize: 13, color: '#6b7280' },
-
-  status: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 12, marginTop: 6 },
+  address: {fontSize: 12, color: '#9ca3af' },
+  status: { fontSize:12, backgroundColor: '#dbeafe', alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, textTransform: 'capitalize', top: -4 },
   resolved: { backgroundColor: '#dcfce7' },
   progress: { backgroundColor: '#ffedd5' },
   reported: { backgroundColor: '#dbeafe' },
@@ -104,4 +138,54 @@ const styles = StyleSheet.create({
 
   fab: { position: 'absolute', right: 20, bottom: 20, width: 56, height: 56, borderRadius: 28, backgroundColor: '#2563eb', alignItems: 'center', justifyContent: 'center' },
   fabText: { color: '#fff', fontSize: 26, fontWeight: '700' },
+  tab: {
+    alignItems: "center",
+  },
+  tabs: {
+    flexDirection: "row",
+    height: 70,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "space-around",
+    borderTopWidth: 1,
+    borderColor: "#E5E7EB",
+    top: -21,
+  },
+  icon: {
+    width: 22,
+    height: 22,
+    borderRadius: 6,
+    backgroundColor: "#9CA3AF",
+    marginBottom: 4,
+  },
+
+  iconActive: {
+    backgroundColor: "#2563EB",
+  },
+
+  label: {
+    fontSize: 12,
+    color: "#9CA3AF",
+  },
+
+  labelActive: {
+    color: "#2563EB",
+    fontWeight: "600",
+  },
+
+  centerBtn: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: "#2563EB",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 20,
+  },
+
+  centerPlus: {
+    color: "#fff",
+    fontSize: 28,
+    fontWeight: "bold",
+  },
 });

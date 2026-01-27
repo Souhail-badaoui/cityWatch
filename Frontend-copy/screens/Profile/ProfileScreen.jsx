@@ -1,18 +1,13 @@
-// ProfileScreen.js
-// React Native (Expo / Android)
-// JavaScript ONLY – clean & beginner friendly
-// Components used: View, Text, Image, ScrollView, TouchableOpacity, Switch
-
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, Image, ScrollView, TouchableOpacity, Switch } from 'react-native';
-
+import { useRouter } from 'expo-router';
 export default function ProfileScreen() {
+  const router = useRouter();
   const [notifications, setNotifications] = useState(true);
 
   return (
     <View style={styles.container}>
 
-      {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity><Text style={styles.back}>←</Text></TouchableOpacity>
         <Text style={styles.headerTitle}>Profile</Text>
@@ -22,10 +17,6 @@ export default function ProfileScreen() {
       <ScrollView showsVerticalScrollIndicator={false}>
 
         <View style={styles.profileBox}>
-          <Image
-            source={{ uri: 'https://via.placeholder.com/150' }}
-            style={styles.avatar}
-          />
           <View style={styles.badge}><Text style={{ color: '#fff' }}>✔</Text></View>
 
           <Text style={styles.name}>Ahmed Mansouri</Text>
@@ -83,13 +74,13 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f5f6fa', padding: 16 },
+  container: { flex: 1, backgroundColor: '#f5f6fa', padding: 16 , top: 27},
 
-  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
+  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 35 },
   back: { fontSize: 20, color: '#2563eb' },
   headerTitle: { flex: 1, textAlign: 'center', fontSize: 18, fontWeight: '700' },
 
-  profileBox: { alignItems: 'center', marginBottom: 20 },
+  profileBox: { alignItems: 'center', marginBottom: 45 },
   avatar: { width: 110, height: 110, borderRadius: 55 },
   badge: {
     position: 'absolute', right: 120 / 2 - 10, top: 80,

@@ -11,12 +11,8 @@
       type: DataTypes.INTEGER,
       allowNull: false,
     },
-
     description: {
       type: DataTypes.TEXT,
-    },
-    category:{
-      type: DataTypes.STRING,
     },
     address: {
       type: DataTypes.STRING,
@@ -30,7 +26,12 @@
     longitude: {
       type: DataTypes.DECIMAL(10, 7),
     },
-
+    category: {
+      type: DataTypes.INTEGER,
+    },
+    image: {
+      type: DataTypes.STRING,
+    },
     status: {
       type: DataTypes.ENUM("pending", "in_progress", "resolved", "rejected"),
       defaultValue: "pending",

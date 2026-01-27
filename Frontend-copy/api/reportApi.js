@@ -6,12 +6,19 @@ export const fetchReports = async () => {
   return res.data;
 }
 export const fetchReportById = async (id) => {
+  console.log(`Fetching report with ID: ${id}`);
   const res = await api.get(`/reports/${id}`);
+  console.log("FULL RESPONSE 👉", res.data);
   return res.data;
+  
 };
+export const updateReportById = async (id , data) => {
+  const res = await api.patch(`/reports/${id}` , data);
+  return res.data;
+}
 export const removeReportById = async (id) => {
-  const res = await api.delete(`/reports/${id}`) ;
-  return res.data
+  const res = await api.delete(`/reports/${id}`);
+  return res.data;
 }
 export const createReport = async (formData) => {
   const token = useAuthStore.getState().token;
@@ -33,5 +40,9 @@ export const createReport = async (formData) => {
 };
 export const getReportsByEmail = async (email) => {
   const res = await api.get(`/reports/email/${email}`);
+  return res.data;
+};
+export const fetchCategories = async () => {
+    const res = await api.get("/categories");
   return res.data;
 };

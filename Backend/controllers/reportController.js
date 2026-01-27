@@ -12,21 +12,19 @@ export const reportController = {
         return res.status(400).json({ message: 'Image is required' });
     } 
   
+    const imageUrl = `${process.env.BASE_URL}/uploads/reports/${req.file.filename}`;
     const report = await Report.create({
       description: req.body.description,
       category: req.body.categoryId,
       address: req.body.address,
       latitude: req.body.latitude,
       longitude: req.body.longitude,
+      location: req.body.location,
       userId: req.user.id,
-      status: "pending",
+      image: imageUrl,
+      status: req.body.status || 'pending',
       });
-     const imageUrl = `${process.env.BASE_URL}/uploads/reports/${req.file.filename}`;
-      const image = await Image.create({
-       url: imageUrl,
-      reportId: report.id,
-      }); 
-      res.status(201).json({ message: 'Report created successfully', report, image });
+      res.status(201).json({ message: 'Report created successfully', report });
     } catch (error) {
       console.log(error)
       res.status(500).json({ error: error.message });
@@ -36,9 +34,10 @@ export const reportController = {
   getReports: async (req, res) => {
     try {
       const reports = await Report.findAll({
-        include: [User, Category, Comment , {   model: Image, attributes: ["id","url"],}]});
+       include: [User, Comment]});
       res.json(reports);
-    } catch (error) {
+    }
+    catch (error) {
       res.status(500).json({ error: error.message });
     }
   },
@@ -46,9 +45,9 @@ export const reportController = {
   getReportById: async (req, res) => {
     try {
       const report = await Report.findByPk(req.params.id, {
-        include: [User, Category, Image, Comment]
+        include: [User, Image, Comment]
       });
-      if (!report) return res.status(404).json({ message: 'Report not found' });
+      if (!report) return res.status(404).json({ message: 'Report not found' });      
       res.json(report);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -59,14 +58,10 @@ export const reportController = {
     try {
       const report = await Report.findByPk(req.params.id);
       if (!report) return res.status(404).json({ message: 'Report not found' });
-        if (report.userId !== req.user.id) {
-      return res.status(403).json({
-        message: 'You are not allowed to modify this report'
-      });
-    }
+      report.description = req.body.description;
       report.status = req.body.status;
+      console.log(req.body);
       await report.save();
-
       res.json(report);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -77,11 +72,6 @@ export const reportController = {
     try {
       const report = await Report.findByPk(req.params.id);
       if (!report) return res.status(404).json({ message: 'Report not found' });
-          if (report.userId !== req.user.id && req.user.role !== 'ADMIN') {
-      return res.status(403).json({
-        message: 'You are not allowed to modify this report'
-      });
-    }
       await report.destroy();
       res.json({ message: 'Report deleted' });
     } catch (error) {

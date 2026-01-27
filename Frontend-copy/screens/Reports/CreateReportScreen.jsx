@@ -18,17 +18,29 @@ import * as Location from "expo-location";
 import { useAuthStore } from "../../store/authStore";
 
 
-
 export default function CreateReportScreen() {
-  const router = useRouter();
+   const router = useRouter();
   const [image, setImage] = useState(null);
   const [description, setDescription] = useState("");
-  const [categoryId, setCategory] = useState("Potholes");
+  const [category, setCategory] = useState("Potholes");
   const [location, setLocation] = useState(null);
   const [address, setAddress] = useState("");
+  const [activeCategory, setActiveCategory] = useState("Potholes");
+
   const {logout} = useAuthStore()
   const queryClient = useQueryClient();
 
+
+  // const { data: categoriesData, isLoading: categoriesLoading } = useQuery({
+  //   queryKey: ['categories'],
+  //   queryFn: fetchCategories,
+  // });
+
+  // useEffect(() => {
+  //   if (categoriesData && categoriesData.length > 0 && !categoryId) {
+  //     setCategory(categoriesData[0].id);
+  //   }
+  // }, [categoriesData, categoryId]);
     const mutation = useMutation({
     mutationFn: createReport,
     onSuccess: () => {
@@ -123,10 +135,14 @@ useEffect(() => {
     alert("Location not ready yet");
     return;
   }
+  if (!category) {
+    alert("Please select a category");
+    return;
+  }
   const formData = new FormData();
 
     formData.append("description", description);
-    formData.append("categoryId", categoryId);
+    formData.append("category", category);
     formData.append("latitude", String(location.latitude));
     formData.append("longitude", String(location.longitude));
     formData.append("address", address);
@@ -139,7 +155,7 @@ useEffect(() => {
       name: fileName || "photo.jpg",
       type: `image/${fileType}`,
     });
-    console.log("Submitting report with data:", formData.get('description'), formData.get('categoryId'), formData.get('latitude'), formData.get('longitude'), formData.get('address'), formData.get('image'));
+    console.log("Submitting report with data:", formData.get('description'), formData.get('category'), formData.get('latitude'), formData.get('longitude'), formData.get('address'), formData.get('image'));
 
     mutation.mutate(formData);
   };
@@ -182,23 +198,39 @@ useEffect(() => {
       </View>
 
       <Text style={styles.sectionTitle}>SELECT CATEGORY</Text>
+         <View style={styles.categories}>
+      <TouchableOpacity
+        style={activeCategory === "Potholes" ? styles.categoryActive : styles.category}
+        onPress={() => setActiveCategory("Potholes")}
+      >
+        <Ionicons name="construct" size={18} color={activeCategory === "Potholes" ? "#fff" : "#111"} />
+        <Text style={activeCategory === "Potholes" ? styles.categoryActiveText : styles.categoryText}>
+          Potholes
+        </Text>
+      </TouchableOpacity>
 
-      <View style={styles.categories}>
-        <TouchableOpacity style={styles.categoryActive} onPress={()=> setCategory("Potholes")}>
-          <Ionicons name="construct" size={18} color="#fff" />
-          <Text style={styles.categoryActiveText}>Potholes</Text>
-        </TouchableOpacity>
+      <TouchableOpacity
+        style={activeCategory === "Cleanliness" ? styles.categoryActive : styles.category}
+        onPress={() => setActiveCategory("Cleanliness")}
+      >
+        <Ionicons name="trash" size={18} color={activeCategory === "Cleanliness" ? "#fff" : "#111"} />
+        <Text style={activeCategory === "Cleanliness" ? styles.categoryActiveText : styles.categoryText}>
+          Cleanliness
+        </Text>
+      </TouchableOpacity>
 
-        <TouchableOpacity style={styles.category} onPress={()=> setCategory("Cleanliness")}>
-          <Ionicons name="trash" size={18} color="#111" />
-          <Text style={styles.categoryText}>Cleanliness</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.category} onPress={()=> setCategory("Lighting")}>
-          <Ionicons name="bulb" size={18} color="#111" />
-          <Text style={styles.categoryText}>Lighting</Text>
-        </TouchableOpacity>
-      </View>
+      <TouchableOpacity
+        style={activeCategory === "Lighting" ? styles.categoryActive : styles.category}
+        onPress={() => setActiveCategory("Lighting")}
+      >
+        <Ionicons name="bulb" size={18} color={activeCategory === "Lighting" ? "#fff" : "#111"} />
+        <Text style={activeCategory === "Lighting" ? styles.categoryActiveText : styles.categoryText}>
+          Lighting
+        </Text>
+      </TouchableOpacity>
+    
+    
+</View>
 
       <Text style={styles.sectionTitle}>DESCRIPTION</Text>
 
