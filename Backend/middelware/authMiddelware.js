@@ -16,8 +16,11 @@ export const authMiddleware = (req, res, next) => {
 };
 
 export const roleMiddleware = (roles) => {
+
   return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
+      console.log(req.headers['content-type']);
+
+    if (!roles.includes(req.user.role.toUpperCase())) {
       return res.status(403).json({ message: 'Insufficient permissions' });
     }
     next();
