@@ -1,6 +1,7 @@
 import { DataTypes } from "sequelize";
-import sequelize from "../config/Database.js";
+import {sequelize} from "../config/Database.js";
 export const ROLES = ["user", "admin", "agent"];
+
 const User = sequelize.define("User", {
   id: {
     type: DataTypes.INTEGER,

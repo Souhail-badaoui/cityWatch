@@ -1,5 +1,4 @@
-import sequelize from "../config/database.js";
-
+import {sequelize} from "../config/Database.js";
 import User from "./User.js";
 import Report from "./Report.js";
 import Category from "./Category.js";

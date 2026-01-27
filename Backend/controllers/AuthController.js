@@ -1,10 +1,10 @@
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
 const JWT_SECRET = process.env.JWT_SECRET; 
 
-export const authController = {
+const authController = {
 
   register: async (req, res) => {
     try {
@@ -73,3 +73,4 @@ export const authController = {
     }
   }
 };
+export default authController;
