@@ -7,8 +7,21 @@ import { Comment } from "../models/Comment.js";
 export const reportController = {
   createReport: async (req, res) => {
     try {
-      const report = await Report.create(req.body);
-      res.status(201).json(report);
+      if (!req.file) {
+        return res.status(400).json({ message: 'Image is required' });
+    } 
+      const report = await Report.create({
+        title: req.body.title,
+        description: req.body.description,
+        categoryId: req.body.categoryId,
+        userId: req.user.id,
+        status: 'PENDING',
+      });
+      const image = await Image.create({
+        path: req.file.path,
+        reportId: report.id,
+      }); 
+      res.status(201).json({ message: 'Report created successfully', report, image });
     } catch (error) {
       res.status(500).json({ error: error.message });
     }
@@ -37,11 +50,15 @@ export const reportController = {
     }
   },
 
-  updateReportStatus: async (req, res) => {
+  updateReport: async (req, res) => {
     try {
       const report = await Report.findByPk(req.params.id);
       if (!report) return res.status(404).json({ message: 'Report not found' });
-
+        if (report.userId !== req.user.id) {
+      return res.status(403).json({
+        message: 'You are not allowed to modify this report'
+      });
+    }
       report.status = req.body.status;
       await report.save();
 
@@ -55,7 +72,11 @@ export const reportController = {
     try {
       const report = await Report.findByPk(req.params.id);
       if (!report) return res.status(404).json({ message: 'Report not found' });
-
+          if (report.userId !== req.user.id && req.user.role !== 'ADMIN') {
+      return res.status(403).json({
+        message: 'You are not allowed to modify this report'
+      });
+    }
       await report.destroy();
       res.json({ message: 'Report deleted' });
     } catch (error) {
